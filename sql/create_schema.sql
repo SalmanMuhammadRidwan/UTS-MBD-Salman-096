@@ -1,0 +1,3 @@
+CREATE SCHEMA salam AUTHORIZATION postgres;
+
+\dn

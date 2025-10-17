@@ -1,0 +1,29 @@
+services:
+  postgres_salman:
+    image: postgres:15
+    container_name: postgres_salman
+    env_file:
+      - .env
+    ports:
+      - "22096:5432"
+    volumes:
+      - ./data:/var/lib/postgresql/data
+    networks:
+      - uts_network
+
+  pgadmin_salman:
+    image: dpage/pgadmin4
+    container_name: pgadmin_salman
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@domain.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "44096:80"
+    depends_on:
+      - postgres_salman
+    networks:
+      - uts_network
+
+networks:
+  uts_network:
+    driver: bridge
